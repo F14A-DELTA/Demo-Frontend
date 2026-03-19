@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectricityGrid API Demo</title>
+    <script type="module" crossorigin src="/assets/index-toEVogkK.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Db22ePPy.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">ElectricityGrid API Demo</p>
+        <h1>Live grid snapshots and simple analytics</h1>
+        <p class="hero-copy">
+          A lightweight local frontend that visualises the live EC2 API with charts, summary cards, and
+          historical analysis.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Connection</h2>
+            <p>Runs locally, reads from the hosted API.</p>
+          </div>
+          <button id="refresh-all" class="button button-primary" type="button">Refresh dashboard</button>
+        </div>
+        <form id="config-form" class="config-grid">
+          <label>
+            API base URL
+            <input id="base-url" type="url" />
+          </label>
+          <label>
+            Bearer token
+            <input id="api-token" type="password" placeholder="Paste API_KEY value" />
+          </label>
+          <label>
+            Network
+            <select id="network">
+              <option value="NEM">NEM</option>
+              <option value="WEM">WEM</option>
+            </select>
+          </label>
+          <label>
+            Region
+            <select id="region"></select>
+          </label>
+          <div class="config-actions">
+            <button class="button" type="submit">Save settings</button>
+            <button id="reset-settings" class="button button-ghost" type="button">Reset defaults</button>
+          </div>
+        </form>
+        <p class="helper-text">
+          `GET /v1/health` is public. The other cards and charts use the bearer token because the live, stats,
+          and history endpoints are protected.
+        </p>
+      </section>
+
+      <p id="status-banner" class="status-banner" hidden></p>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Current system view</h2>
+            <p>Fast visual checks for the latest state of the selected market.</p>
+          </div>
+          <span id="last-updated" class="meta-pill">Waiting for data</span>
+        </div>
+        <div id="overview-cards" class="cards"></div>
+      </section>
+
+      <section class="panel two-column">
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Regional live prices</h2>
+              <p>Spot prices across currently available regions.</p>
+            </div>
+          </div>
+          <canvas id="price-chart"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Generation mix</h2>
+              <p>Fuel source contribution for the selected region.</p>
+            </div>
+          </div>
+          <canvas id="generation-chart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Analytics showcase</h2>
+            <p>Historical trends and min/max range statistics from the API.</p>
+          </div>
+          <button id="refresh-analytics" class="button" type="button">Refresh analytics</button>
+        </div>
+
+        <form id="analytics-form" class="analytics-grid">
+          <label>
+            Metric
+            <select id="metric">
+              <option value="price">Price</option>
+              <option value="demand_mw">Demand</option>
+              <option value="generation_mw">Generation</option>
+              <option value="renewables_pct">Renewables %</option>
+              <option value="emissions_volume">Emissions volume</option>
+              <option value="emission_intensity">Emission intensity</option>
+            </select>
+          </label>
+          <label>
+            History interval
+            <select id="interval">
+              <option value="5m">5m</option>
+              <option value="1h" selected>1h</option>
+              <option value="1d">1d</option>
+            </select>
+          </label>
+          <label>
+            History range
+            <select id="history-range">
+              <option value="24h">24h</option>
+              <option value="7d" selected>7d</option>
+              <option value="30d">30d</option>
+              <option value="90d">90d</option>
+            </select>
+          </label>
+          <label>
+            Stats range
+            <select id="stats-range">
+              <option value="7d">7d</option>
+              <option value="30d" selected>30d</option>
+              <option value="90d">90d</option>
+            </select>
+          </label>
+          <label>
+            Fueltech filter
+            <input id="fueltech" type="text" placeholder="Optional, eg wind" />
+          </label>
+          <div class="config-actions">
+            <button class="button button-primary" type="submit">Apply analysis</button>
+          </div>
+        </form>
+
+        <div class="analytics-layout">
+          <article class="chart-panel">
+            <canvas id="history-chart"></canvas>
+          </article>
+          <aside class="insights-panel">
+            <div>
+              <h3>Computed highlights</h3>
+              <div id="history-insights" class="insights-list"></div>
+            </div>
+            <div>
+              <h3>Range stats</h3>
+              <div id="stats-cards" class="stats-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
